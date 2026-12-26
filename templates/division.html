@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% from "_parts.html" import card, planned with context %}
+{% block tone %}{{ ' data-tone="blue"' | safe if d.key == 'astronautics' }}{% endblock %}
+{% block topclass %}over{% endblock %}
+{% block title %}{{ d.title }}{% endblock %}
+{% block description %}{{ d.summary }}{% endblock %}
+{% block main %}
+<section class="scene short">
+  <canvas id="stage" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="say">
+      {{ mark('altair-' ~ d.key ~ '-mark') | safe }}
+      <h1>{{ d.title }}</h1>
+      <p class="lede">{{ d.summary }}</p>
+      <div class="pair"><a class="btn pale" href="#projects">See the projects</a><a class="also" href="#{{ d.pair }}">{{ divisions[d.pair].title }}</a></div>
+    </div>
+    <div class="panel">
+      {% if d.key == 'aeronautics' %}
+      <div class="row" style="margin-top: 0"><label for="span">Stretch the wings</label><output id="span-out" for="span">10.0 m</output></div>
+      <input id="span" type="range" min="8" max="20" step="0.1" value="10">
+      <p class="result" id="span-says">From 1 km up, it glides 14 km</p>
+      <p class="small" id="span-more">Longer wings glide further but bend harder where they meet the body. The bright lines carry that load.</p>
+      {% else %}
+      <div class="row" style="margin-top: 0"><label for="speed">Launch speed</label><output id="speed-out" for="speed">7.8 km/s</output></div>
+      <input id="speed" type="range" min="0" max="12" step="0.05" value="7.8">
+      <p class="result" id="speed-says">It stays up</p>
+      <p class="small">Fired sideways from {{ '300 km' }} up, with no air in the way. Isaac Newton imagined this experiment first.</p>
+      <div class="picks"><button type="button" data-speed="1">Rifle bullet</button><button type="button" data-speed="7.75">Space station</button><button type="button" data-speed="10.85">To the Moon</button><button type="button" data-speed="11.2">Leave Earth</button></div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+<section class="band" id="projects">
+  <div class="wrap">
+    <div class="head"><h2>{{ d.short }} projects</h2><a class="also" href="{{ root }}projects/">All projects</a></div>
+    {% if d.active %}<ul class="cards pairs">{% for p in d.active %}{{ card(p, root, loop.first and loop.length % 2 == 1) }}{% endfor %}</ul>{% endif %}
+    {% if d.planned %}<div{{ ' style="margin-top: 48px"' | safe if d.active }}><h3 class="sub">Planned next</h3>{{ planned(d.planned, root, false) }}</div>{% endif %}
+    {% if not d.active and not d.planned %}<p class="lede">{{ d.empty }}</p>{% endif %}
+  </div>
+</section>
+{% set s = divisions[d.pair] %}
+<section class="band plate" id="{{ s.key }}">
+  <div class="wrap">
+    <div class="soft">{{ mark('altair-' ~ s.key ~ '-mark') | safe }}<div><h2>{{ s.title }}</h2><p class="lede">{{ s.summary }}</p></div></div>
+    <ul class="cards pairs">{% for p in s.active %}{{ card(p, root, loop.first and loop.length % 2 == 1) }}{% endfor %}</ul>
+    {% if s.planned %}<div style="margin-top: 48px"><h3 class="sub">Planned next</h3>{{ planned(s.planned, root, false) }}</div>{% endif %}
+  </div>
+</section>
+<section class="band">
+  <div class="wrap two">
+    <h2>What we work on</h2>
+    <dl class="covers">{% for c in d.covers %}<div><dt>{{ c.name }}</dt><dd>{{ c.text }}</dd></div>{% endfor %}</dl>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}<script type="module" src="{{ root }}js/{{ d.key }}.js"></script>{% endblock %}

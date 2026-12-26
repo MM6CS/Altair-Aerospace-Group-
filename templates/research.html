@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% from "_parts.html" import reports_list with context %}
+{% block title %}Research{% endblock %}
+{% block description %}Reports, technical notes and articles from Altair Aerospace Group.{% endblock %}
+{% block main %}
+<div class="wrap">
+  <header class="page-head"><h1>Research</h1><p class="lede">Reports, technical notes and articles. Each one says how the work was done and where it might be wrong.</p></header>
+  {{ reports_list(reports, root) }}
+  <section class="band"><div class="head"><h2>How we work</h2></div>
+    <ol class="steps">
+      <li><h3>Write down what it must do</h3><p>Every requirement gets a number we can test against.</p></li>
+      <li><h3>Do the simple sums first</h3><p>A page of hand calculation shows whether a detailed simulation is worth running.</p></li>
+      <li><h3>Get every key answer twice</h3><p>Two different methods must agree. If they don't, we stop and find out why.</p></li>
+      <li><h3>Show the working</h3><p>We publish the method, the result and the parts that went wrong.</p></li>
+    </ol></section>
+</div>
+{% endblock %}

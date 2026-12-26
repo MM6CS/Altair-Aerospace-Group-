@@ -1,0 +1,16 @@
+<div class="tool">
+  <div class="controls">
+    <div><div class="row"><label for="h1">Start height</label><output id="h1-out"></output></div><input id="h1" type="range" min="0" max="1000" step="1"></div>
+    <div><div class="row"><label for="h2">Final height</label><output id="h2-out"></output></div><input id="h2" type="range" min="0" max="1000" step="1"></div>
+    <div><div class="row"><label for="plane">Change of tilt</label><output id="plane-out"></output></div><input id="plane" type="range" min="0" max="60" step="0.5" value="0"></div>
+    <div><div class="row"><label for="isp">Engine efficiency (specific impulse)</label><output id="isp-out"></output></div><input id="isp" type="range" min="200" max="460" step="5" value="320"></div>
+    <div class="presets"><button type="button" data-set="400,35786,0">Space station to TV satellites</button><button type="button" data-set="300,35786,28.5">Florida launch to TV satellites</button><button type="button" data-set="400,20200,0">Up to GPS</button><button type="button" data-set="550,250,0">Back down</button></div>
+  </div>
+  <div class="view"><div class="stage tall"><canvas id="sky" role="img" aria-label="The two orbits, to scale, with a spacecraft moving between them"></canvas></div></div>
+  <div class="detail">
+    <dl class="facts">
+      <div><dt>First burn</dt><dd><span id="dv1"></span> <small>km/s</small></dd></div><div><dt>Second burn</dt><dd><span id="dv2"></span> <small>km/s</small></dd></div><div><dt>Total change of speed</dt><dd><span id="total"></span> <small>km/s</small></dd></div>
+      <div><dt>Travel time</dt><dd id="time"></dd></div><div><dt>Share of the spacecraft that must be fuel</dt><dd id="prop"></dd></div><div><dt>Speed at the start</dt><dd><span id="v1"></span> <small>km/s</small></dd></div>
+    </dl>
+  </div>
+</div>

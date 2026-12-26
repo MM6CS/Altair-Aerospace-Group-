@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% from "_parts.html" import card, planned with context %}
+{% block title %}Projects{% endblock %}
+{% block description %}Aircraft, spacecraft and engineering software projects{{ ' by ' ~ founder.name if founder.name }}.{% endblock %}
+{% block main %}
+<div class="wrap">
+  <header class="page-head"><h1>Projects</h1><p class="lede">Open any project to see what it is, how it was done and what came out of it. The software runs in your browser.</p></header>
+  <div class="find">
+    <div class="kinds" role="group" aria-label="Show">{% for k, label in [('', 'Everything'), ('aeronautics', 'Aeronautics'), ('astronautics', 'Astronautics'), ('software', 'Software')] %}<button type="button" aria-pressed="{{ 'false' if k else 'true' }}" data-kind="{{ k }}">{{ label }}</button>{% endfor %}</div>
+    <label class="sr" for="search">Search projects</label><input id="search" type="search" placeholder="Search, for example: aerodynamics" autocomplete="off">
+    <p class="small" id="found" role="status"></p>
+  </div>
+  <ul class="cards">{% for p in active %}{{ card(p, root, loop.first) }}{% endfor %}</ul>
+  {% if later %}<section class="band" id="later"><div class="head"><h2>Planned next</h2></div>{{ planned(later, root) }}</section>{% endif %}
+</div>
+{% endblock %}

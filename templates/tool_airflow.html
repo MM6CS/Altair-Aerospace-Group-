@@ -1,0 +1,17 @@
+<div class="tool">
+  <div class="controls">
+    <div><div class="row"><label for="alpha">Tilt</label><output id="alpha-out"></output></div><input id="alpha" type="range" min="-10" max="14" step="0.1" value="5"></div>
+    <div><div class="row"><label for="thick">Thickness</label><output id="thick-out"></output></div><input id="thick" type="range" min="2" max="24" step="0.5" value="12"></div>
+    <div><div class="row"><label for="camber">Curve</label><output id="camber-out"></output></div><input id="camber" type="range" min="0" max="8" step="0.1" value="2"></div>
+    <div class="presets"><button type="button" data-set="5,12,2">Light aircraft</button><button type="button" data-set="4,9,0">Tail</button><button type="button" data-set="6,14,6">High lift</button><button type="button" id="zero-lift">No lift</button></div>
+    <dl class="facts">
+      <div><dt>Lift coefficient</dt><dd id="cl"></dd></div><div><dt>Lowest pressure coefficient</dt><dd id="peak"></dd></div>
+      <div><dt>Tilt for no lift</dt><dd id="zero"></dd></div><div><dt>Extra lift per degree</dt><dd id="slope"></dd></div>
+    </dl>
+  </div>
+  <div class="view">
+    <div class="stage"><canvas id="flow" role="img" aria-label="Air flowing around the wing section you have chosen"></canvas></div>
+    <p class="small" style="margin-top: 12px; max-width: 66ch">Brighter air is moving faster. The puffs set off together. When the wing is lifting, the ones that go over the top reach the back first.</p>
+  </div>
+  <div class="plot detail"><h2>Pressure along the wing</h2><svg id="cp" role="img" aria-label="Pressure on the upper and lower surfaces from front to back"></svg><div class="tip" id="tip" hidden></div><p class="small">Pressure coefficient, front to back. Low pressure, which pulls the wing up, is drawn at the top.</p></div>
+</div>

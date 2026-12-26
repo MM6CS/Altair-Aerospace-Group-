@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% from "_parts.html" import card, founder_strip with context %}
+{% block topclass %}over{% endblock %}
+{% block main %}
+<section class="scene" id="scene">
+  <canvas id="air" aria-hidden="true"></canvas>
+  <canvas id="space" data-tone="blue" aria-hidden="true" hidden></canvas>
+  <div class="wrap">
+    <div class="say">
+      <h1>Aircraft and spacecraft for the age of AI</h1>
+      <p class="lede">Altair is a student-founded aerospace <span style="white-space: nowrap">start-up</span>. We design aircraft and spacecraft, and we build the software that tests the designs.</p>
+      <div class="pair"><a class="btn pale" href="{{ root }}projects/">See the projects</a><a class="also" href="{{ root }}about/">Meet the founder</a></div>
+    </div>
+    <div class="panel">
+      <div class="switch" role="group" aria-label="Choose a scene"><button type="button" aria-pressed="true" data-scene="air">Air</button><button type="button" aria-pressed="false" data-scene="space">Space</button></div>
+      <div data-for="air">
+        <div class="row"><label for="tilt">Tilt the wing</label><output id="tilt-out" for="tilt">5.0°</output></div>
+        <input id="tilt" type="range" min="-8" max="14" step="0.1" value="5">
+        <p class="result" id="tilt-says">Lift coefficient 1.02</p>
+        <p class="small">Brighter air is moving faster. Watch the puffs that set off together: the ones over the top reach the back first.</p>
+      </div>
+      <div data-for="space" hidden>
+        <div class="row"><label for="height">Raise the orbit</label><output id="height-out" for="height">400 km</output></div>
+        <input id="height" type="range" min="0" max="1000" step="1" value="131">
+        <p class="result" id="height-says">One lap takes 1 h 32 min</p>
+        <p class="small" id="height-more">Higher orbits are slower. One second here is four minutes up there.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="projects">
+  <div class="wrap">
+    <div class="head"><h2>Projects</h2><a class="also" href="{{ root }}projects/">All projects</a></div>
+    <ul class="cards">{% for p in active[:4] %}{{ card(p, root, loop.first) }}{% endfor %}</ul>
+  </div>
+</section>
+
+<section class="halves" aria-label="Divisions">
+  {% for k, soft in [('aeronautics', 'aerosoft'), ('astronautics', 'astrosoft')] %}
+  <div class="half"{{ ' data-tone="blue"' | safe if k == 'astronautics' }}>
+    {{ mark('altair-' ~ k ~ '-mark') | safe }}
+    <h2>{{ divisions[k].title }}</h2>
+    <p>{{ divisions[k].summary }}</p>
+    <a class="btn pale" href="{{ root }}{{ k }}/">Explore {{ divisions[k].short }}</a>
+    <div class="dept">{{ mark('altair-' ~ soft ~ '-mark') | safe }}<p><a href="{{ root }}{{ k }}/#{{ soft }}">{{ divisions[soft].title }}</a><br>{{ divisions[soft].short }}</p></div>
+  </div>
+  {% endfor %}
+</section>
+
+<section class="band">
+  <div class="wrap checker" id="checker">
+    <div>
+      <h2>AI can do the sums. Who checks them?</h2>
+      <p class="lede">In a 2026 study, 13 computer simulations of airflow had faults that could be caught. Switch who does the checking and see how many got through.</p>
+      <p><a href="{{ root }}research/aerospace-after-ai/">What this means for aerospace, and for us</a></p>
+    </div>
+    <div>
+      <div class="switch" role="group" aria-label="Who checks the simulations"><button type="button" aria-pressed="true" data-passed="12">AI on its own</button><button type="button" aria-pressed="false" data-passed="0">Fixed checks</button></div>
+      <div class="cells" aria-hidden="true">{% for i in range(13) %}<i style="--n: {{ i }}"{{ ' class="no"' | safe if i == 12 }}></i>{% endfor %}</div>
+      <p class="verdict" aria-live="polite">12 of the 13 faulty simulations were accepted.</p>
+      <p class="small">Source: Oza et al., <a href="https://arxiv.org/abs/2610.14104">CFD Forge</a>, October 2026, not yet peer reviewed. The two set-ups also used different prompts.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band plate"><div class="wrap">{{ founder_strip(root) }}</div></section>
+{% endblock %}
+{% block scripts %}<script type="module" src="{{ root }}js/home.js"></script>{% endblock %}

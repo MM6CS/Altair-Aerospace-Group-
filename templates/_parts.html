@@ -1,0 +1,42 @@
+{% macro card(p, root, lead=false, level=3) %}
+<li class="card{{ ' lead' if lead }}" data-kinds="{{ p.kinds | join(' ') }}" data-words="{{ [p.title, p.summary, p.status, p.kinds | join(' '), (get(p, 'skills') or []) | join(' '), get(p, 'competition') or ''] | join(' ') | lower }}">
+  <div class="pic{{ ' window' if get(p, 'launch') }}"{{ ' data-tone="blue"' | safe if 'astronautics' in p.kinds }}>{% if get(p, 'image') %}<img src="{{ root }}{{ p.url }}{{ p.image }}" alt="" loading="{{ 'eager' if lead else 'lazy' }}">{% else %}{{ mark('altair-' ~ p.division ~ '-mark') | safe }}{% endif %}</div>
+  <div>
+    <h3><a href="{{ root }}{{ p.url }}">{{ p.title }}</a></h3>
+    <p>{{ p.summary }}</p>
+    <p class="meta"><b>{{ p.status }}</b> &nbsp; {{ divisions[p.division].title }}</p>
+    {% if get(p, 'launch') %}<a class="btn open" href="{{ root }}{{ p.launch.url }}" target="_blank">{{ p.launch.label }}</a>{% endif %}
+  </div>
+</li>
+{% endmacro %}
+{% macro planned(items, root, where=true) %}
+<ul class="next">
+  {% for p in items %}
+  <li data-kinds="{{ p.kinds | join(' ') }}" data-words="{{ [p.title, p.summary, p.kinds | join(' '), (get(p, 'skills') or []) | join(' ')] | join(' ') | lower }}"><h3><a href="{{ root }}{{ p.url }}">{{ p.title }}</a></h3><p>{{ p.summary }}</p>{% if where %}<span class="small">{{ divisions[p.division].title | replace('Altair ', '') }}</span>{% endif %}</li>
+  {% endfor %}
+</ul>
+{% endmacro %}
+{% macro reports_list(items, root) %}
+<ul class="rows">
+  {% for r in items %}
+  <li><div><h3><a href="{{ root }}{{ r.url }}">{{ r.title }}</a></h3><p>{{ r.summary }}</p></div><p class="small">{{ get(r, 'type') or 'Report' }}{% if r.date %}<br>{{ r.date | date }}{% endif %}{{ '<br>PDF available' | safe if get(r, 'pdf') }}</p></li>
+  {% endfor %}
+</ul>
+{% endmacro %}
+{% macro founder_strip(root, full=false) %}
+<div class="founder{{ ' photo' if founder.photo }}">
+  {% if founder.photo %}<img src="{{ root }}founder/{{ founder.photo }}" alt="{{ founder.name or 'The founder' }}">{% endif %}
+  <div>
+    <h2>{{ founder.name or 'The founder' }}</h2>
+    <p class="role">{{ founder.role }}</p>
+    <div class="lede prose">{{ founder.body | safe }}</div>
+    {% if founder.looking_for %}<p style="margin-top: 14px"><b>Looking for:</b> {{ founder.looking_for }}</p>{% endif %}
+    {% if full and founder.skills %}<p style="margin-top: 14px"><b>Skills:</b> {{ founder.skills | join(', ') }}</p>{% endif %}
+  </div>
+  <div class="reach">
+    {% if founder.cv %}<a class="btn" href="{{ root }}founder/{{ founder.cv }}">Download CV</a>{% endif %}
+    {% if site.linkedin %}<a class="{{ 'also' if founder.cv else 'btn' }}" href="{{ site.linkedin }}">LinkedIn profile</a>{% endif %}
+    {% if site.email %}<a class="also" href="{{ root }}contact/">Get in touch</a>{% endif %}
+  </div>
+</div>
+{% endmacro %}

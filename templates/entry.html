@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% from "_parts.html" import card with context %}
+{% block tone %}{{ ' data-tone="blue"' | safe if 'astronautics' in e.kinds }}{% endblock %}
+{% block title %}{{ e.title }}{% endblock %}
+{% block description %}{{ e.summary }}{% endblock %}
+{% block head %}{% if get(e, 'math') %}{% include "_math.html" %}{% endif %}{% endblock %}
+{% block main %}
+{% set project = e.kind == 'projects' %}
+<article class="wrap">
+  <header class="page-head"><a class="back" href="{{ root }}{{ 'projects' if project else 'research' }}/">{{ 'All projects' if project else 'All research' }}</a><h1>{{ e.title }}</h1><p class="lede">{{ e.summary }}</p></header>
+  {% if get(e, 'tool') %}{% include 'tool_' ~ e.tool ~ '.html' %}
+  {% elif get(e, 'image') and project %}<figure class="cover"><img src="{{ e.image }}" alt="{{ get(e, 'image_alt') or '' }}">{% if get(e, 'image_note') %}<figcaption class="small">{{ e.image_note }}</figcaption>{% endif %}</figure>{% endif %}
+  <div class="read">
+    <div>
+      <div class="prose">
+        {{ e.body | safe }}
+        {% if e.files %}<h2 id="files">Files</h2>
+        <ul class="files">{% for f in e.files %}<li><a href="{{ f.path }}">{{ f.name }}</a><span class="small">{{ f.type }}, {{ f.size }}</span></li>{% endfor %}</ul>{% endif %}
+      </div>
+    </div>
+    <aside class="side">
+      {% if get(e, 'launch') %}<a class="btn" href="{{ root }}{{ e.launch.url }}" target="_blank">{{ e.launch.label }}</a>{% endif %}
+      {% if get(e, 'pdf') %}<a class="btn" href="{{ e.pdf }}">Read the PDF</a>{% endif %}
+      <dl>
+        {% for key, label in [('status', 'Status'), ('type', 'Type'), ('role', 'My role'), ('team', 'Team'), ('competition', 'Competition'), ('authors', 'Author'), ('version', 'Version')] if get(e, key) %}
+        <div><dt>{{ label }}</dt><dd>{{ e[key] }}</dd></div>
+        {% endfor %}
+        {% if get(e, 'skills') %}<div><dt>Skills</dt><dd>{{ e.skills | join(', ') }}</dd></div>{% endif %}
+        <div><dt>Part of</dt><dd><a href="{{ root }}{{ home_of[e.division] }}">{{ divisions[e.division].title }}</a></dd></div>
+        {% if e.date %}<div><dt>{{ 'Started' if project else 'Published' }}</dt><dd>{{ e.date | date }}</dd></div>{% endif %}
+        {% if e.updated %}<div><dt>Updated</dt><dd>{{ e.updated | date }}</dd></div>{% endif %}
+        {% if related %}<div><dt>{{ 'Read more' if project else 'Project' }}</dt><dd>{% for r in related %}<a href="{{ root }}{{ r.url }}">{{ r.title }}</a>{{ '<br>' | safe if not loop.last }}{% endfor %}</dd></div>{% endif %}
+      </dl>
+      {% if preview and project and e.status != 'Planned' and not get(e, 'role') %}<p class="only-you"><b>Only you can see this note.</b> Add a <code>role</code> line to <code>content/projects/{{ e.slug }}/index.md</code> to say what you did.</p>{% endif %}
+    </aside>
+  </div>
+  {% if before or after %}<nav class="turn" aria-label="Other {{ 'projects' if project else 'research' }}">{% if before %}<a href="{{ root }}{{ before.url }}">Previous: {{ before.title }}</a>{% else %}<span></span>{% endif %}{% if after %}<a href="{{ root }}{{ after.url }}">Next: {{ after.title }}</a>{% endif %}</nav>{% endif %}
+</article>
+{% endblock %}
+{% block scripts %}{% if get(e, 'tool') %}<script type="module" src="{{ root }}js/{{ e.tool }}-tool.js"></script>{% endif %}{% endblock %}

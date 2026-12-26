@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en"{% block tone %}{% endblock %}>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{% set page_title %}{% block title %}{% endblock %}{% endset %}
+<title>{{ page_title }}{{ ' | ' if page_title }}{{ site.name }}</title>
+{% set page_desc %}{% block description %}{{ site.description }}{% endblock %}{% endset %}
+<meta name="description" content="{{ page_desc }}">
+<meta property="og:title" content="{{ page_title or site.name }}">
+<meta property="og:description" content="{{ page_desc }}">
+<meta property="og:type" content="website">
+{% if canonical %}
+<link rel="canonical" href="{{ canonical }}">
+<meta property="og:url" content="{{ canonical }}">
+<meta property="og:image" content="{{ site.url }}/img/share.png">
+<meta name="twitter:card" content="summary_large_image">
+{% endif %}
+<script>document.documentElement.dataset.theme = (() => { try { return localStorage.altairTheme; } catch {} })() || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");</script>
+<link rel="icon" href="{{ root }}brand/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{{ root }}brand/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="{{ root }}css/site.css">
+{% block head %}{% endblock %}
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top {% block topclass %}{% endblock %}">
+  <div class="wrap">
+    <a class="logo" href="{{ root }}" aria-label="{{ site.name }}, home">{{ mark('altair-group-horizontal') | safe }}</a>
+    <nav id="nav" aria-label="Main">
+      <ul>
+        {% for key, label in [('projects', 'Projects'), ('aeronautics', 'Aeronautics'), ('astronautics', 'Astronautics'), ('research', 'Research'), ('about', 'About'), ('contact', 'Contact')] %}
+        <li><a href="{{ root }}{{ key }}/"{{ ' aria-current="page"' | safe if section == key }}>{{ label }}</a></li>
+        {% endfor %}
+      </ul>
+    </nav>
+    <button class="mode" type="button" role="switch" aria-checked="false"><span>Dark mode</span><i aria-hidden="true"></i></button>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  </div>
+</header>
+<main id="main">
+{% block main %}{% endblock %}
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="logo">{{ mark('altair-group-horizontal') | safe }}</div>
+    <ul>
+      <li><a href="{{ root }}projects/">Projects</a></li>
+      <li><a href="{{ root }}research/">Research</a></li>
+      <li><a href="{{ root }}about/">About</a></li>
+      <li><a href="{{ root }}brand/">Logos</a></li>
+    </ul>
+    <ul>
+      <li><a href="{{ root }}aeronautics/">Aeronautics</a></li>
+      <li><a href="{{ root }}aeronautics/#aerosoft">Aerosoft</a></li>
+      <li><a href="{{ root }}astronautics/">Astronautics</a></li>
+      <li><a href="{{ root }}astronautics/#astrosoft">Astrosoft</a></li>
+    </ul>
+    <ul>
+      <li><a href="{{ root }}contact/">Contact</a></li>
+      {% if site.linkedin %}<li><a href="{{ site.linkedin }}">LinkedIn</a></li>{% endif %}
+      {% if site.github %}<li><a href="{{ site.github }}">GitHub</a></li>{% endif %}
+    </ul>
+    <p class="legal small">© {{ site.year }} {{ site.name }}. {{ site.legal }}</p>
+  </div>
+</footer>
+<script src="{{ root }}js/site.js" type="module"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

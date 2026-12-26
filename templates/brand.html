@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Logos{% endblock %}
+{% block description %}Download the Altair logos as SVG or PNG.{% endblock %}
+{% block main %}
+<div class="wrap">
+  <header class="page-head"><h1>Logos</h1><p class="lede">Use SVG for posters, print and the web, because it stays sharp at any size. Use PNG where SVG isn't accepted, such as slides.</p></header>
+  <section class="logos">
+    {% for k, name in [('group', 'Altair Aerospace Group'), ('aeronautics', 'Altair Aeronautics'), ('astronautics', 'Altair Astronautics'), ('aerosoft', 'Altair Aerosoft'), ('astrosoft', 'Altair Astrosoft')] %}
+    <figure><div><img src="{{ root }}brand/altair-{{ k }}-logo.svg" alt="{{ name }} logo" loading="lazy" width="640" height="340"></div>
+      <figcaption><b>{{ name }}</b><span class="small">{% for v, label in [('logo', 'Stacked'), ('horizontal', 'Horizontal'), ('mark', 'Mark only')] %}{{ label }}: <a href="{{ root }}brand/altair-{{ k }}-{{ v }}.svg" download>SVG</a>, <a href="{{ root }}brand/altair-{{ k }}-{{ v }}-white.svg" download>white SVG</a>, <a href="{{ root }}brand/altair-{{ k }}-{{ v }}.png" download>PNG</a><br>{% endfor %}</span></figcaption></figure>
+    {% endfor %}
+  </section>
+  <section class="band"><h2 style="margin-bottom: 28px">Colours</h2>
+    <ul class="swatches">
+      {% for n, c, t in [('Red: the group and Aeronautics', '#6E0B0B', '#fff'), ('Blue: Astronautics', '#0A2C66', '#fff'), ('Ink', '#18181B', '#fff'), ('Plate', '#F5F3F2', '#18181B')] %}<li style="--c: {{ c }}; --t: {{ t }}"><b>{{ n }}</b>{{ c }}</li>{% endfor %}
+    </ul></section>
+</div>
+{% endblock %}

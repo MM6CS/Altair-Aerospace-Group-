@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% from "_parts.html" import founder_strip with context %}
+{% block title %}About{% endblock %}
+{% block description %}Who is behind Altair Aerospace Group and what it stands for.{% endblock %}
+{% block main %}
+<div class="wrap">
+  <header class="page-head"><h1>About Altair</h1><p class="lede">A small start-up with a long plan: design aircraft and spacecraft, build the software behind them, and prove that both work.</p></header>
+  <section style="padding-bottom: var(--gap)">{{ founder_strip(root, true) }}
+    {% if preview %}<p class="only-you"><b>Only you can see this note.</b> To add your photo, CV, skills, or what you are looking for, open <code>content/founder/founder.md</code>. Anything left empty stays off the site.</p>{% endif %}
+  </section>
+</div>
+<section class="band plate"><div class="wrap"><div class="head"><h2>Where we are now</h2></div>
+  <div class="prose lede" style="max-width: 64ch"><p>We are at the beginning. The software works and you can use it today. There is no aircraft in the air yet, and no customers or investors. The <a href="{{ root }}projects/">projects page</a> says exactly how far each piece of work has got.</p></div></div></section>
+<section class="band"><div class="wrap"><div class="head"><h2>What we stand by</h2></div>
+  <div class="values">
+    <div><h3>Trust</h3><p>People will fly in what we design, or live beneath it. So we say what we assumed and what we got wrong.</p></div>
+    <div><h3>Excellence</h3><p>We do the work properly even when nobody is going to check it.</p></div>
+    <div><h3>Shared knowledge</h3><p>Learning is a duty, and so is passing it on. We publish how we did things.</p></div>
+  </div>
+  <p class="lede" style="margin-top: 32px">These come from Islam, where they are called amanah, ihsan and ʿilm. Anyone who shares them is welcome to work with us.</p></div></section>
+<section class="band plate origin">{{ pattern | safe }}<div class="wrap"><div class="prose"><h2>The name</h2><p>Altair is one of the brightest stars in the night sky, in the constellation of the eagle. Its name comes from an Arabic phrase meaning “the flying eagle”, given by astronomers over a thousand years ago.</p></div></div></section>
+{% endblock %}

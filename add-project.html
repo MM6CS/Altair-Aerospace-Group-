@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Add a project</title>
+<style>
+:root { color-scheme: light dark; --bg: light-dark(#fff, #0D0D10); --ink: light-dark(#18181B, #EEEEF1); --mute: light-dark(#5C5C63, #A4A5AD); --rule: light-dark(#8C8A88, #5A5A64); --plate: light-dark(#F5F3F2, #18181D); --fill: light-dark(#6E0B0B, #A3201A); }
+* { box-sizing: border-box; } body { margin: 0 auto; max-width: 760px; padding: 48px 24px 96px; font: 1.05rem/1.55 Archivo, "Segoe UI", Arial, sans-serif; color: var(--ink); background: var(--bg); }
+h1 { font-size: 2.1rem; line-height: 1.1; margin: 0 0 12px; } h2 { font-size: 1.35rem; margin: 0 0 10px; } p { margin: 0 0 12px; }
+form { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 24px; margin-top: 32px; } .all { grid-column: 1 / -1; }
+label { font-weight: 600; display: block; } small { display: block; font-weight: 400; color: var(--mute); font-size: .92rem; }
+input, select, textarea { width: 100%; margin-top: 6px; padding: 10px 12px; font: inherit; font-weight: 400; color: inherit; background: var(--plate); border: 1px solid var(--rule); border-radius: 0; } textarea { min-height: 110px; resize: vertical; }
+button { font: inherit; font-weight: 600; padding: 12px 26px; background: var(--fill); color: #fff; border: 0; cursor: pointer; } button.plain { background: none; color: inherit; border: 1.5px solid currentColor; }
+:focus-visible { outline: 3px solid #0083A0; outline-offset: 2px; } #done { margin-top: 36px; padding: 24px; background: var(--plate); } code { font-size: .95em; overflow-wrap: anywhere; } ol { margin: 0; padding-left: 1.3em; } li + li { margin-top: 6px; }
+@media (max-width: 600px) { form { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<h1>Add a project</h1>
+<p>Fill in what you have. Only the first four are needed. Nothing you type here leaves your computer.</p>
+<form id="form">
+  <label class="all">Project name<input name="title" required></label>
+  <label class="all">In one or two sentences<small>What it is and why it matters, for someone who has never heard of it.</small><textarea name="summary" required style="min-height: 76px"></textarea></label>
+  <label>Part of<select name="division"><option value="aeronautics">Altair Aeronautics</option><option value="astronautics">Altair Astronautics</option><option value="aerosoft">Altair Aerosoft</option><option value="astrosoft">Altair Astrosoft</option></select></label>
+  <label>Status<select name="status"><option>In progress</option><option>Complete</option><option>Submitted</option><option>Live</option><option>Planned</option><option>Paused</option></select></label>
+  <label class="all">What you did<small>For example: Led the wing design and wrote the performance code.</small><input name="role"></label>
+  <label>Skills used<small>Separate them with commas.</small><input name="skills"></label>
+  <label>When it started<small>Leave empty to show no date.</small><input name="date" type="date"></label>
+  <label>Team<small>Leave empty if you worked alone.</small><input name="team"></label>
+  <label>Competition<small>Leave empty if there wasn't one.</small><input name="competition"></label>
+  <label class="all">The problem<textarea name="problem"></textarea></label>
+  <label class="all">What I did<textarea name="did"></textarea></label>
+  <label class="all">The result<small>Numbers are best. Say what didn't work, too.</small><textarea name="result"></textarea></label>
+  <label class="all">What I would do next<textarea name="next"></textarea></label>
+  <div class="all"><button>Download</button></div>
+</form>
+<section id="done" hidden aria-live="polite">
+  <h2>Now put it in place</h2>
+  <ol><li>Make a folder called <code id="path"></code></li><li>Move the downloaded <code>index.md</code> into it.</li><li>Add your pictures, PDFs and CAD files to the same folder.</li><li>Publish the site as usual.</li></ol>
+  <p style="margin-top: 16px"><button class="plain" type="button" id="copy">Copy the text instead</button></p>
+</section>
+<script>
+const $ = (id) => document.getElementById(id), form = $("form"); let text = "";
+form.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const v = Object.fromEntries([...new FormData(form)].map(([k, x]) => [k, x.trim().replace(/\r\n/g, "\n")])), q = (s) => JSON.stringify(s.replace(/\s+/g, " "));
+  const slug = v.title.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "new-project";
+  const skills = v.skills.split(",").map((s) => s.trim()).filter(Boolean);
+  const head = [`title: ${q(v.title)}`, `division: ${v.division}`, `status: ${v.status}`, `summary: ${q(v.summary)}`, v.date && `date: ${v.date}`, v.role && `role: ${q(v.role)}`, skills.length && `skills: [${skills.map(q).join(", ")}]`, v.team && `team: ${q(v.team)}`, v.competition && `competition: ${q(v.competition)}`];
+  const parts = [["The problem", v.problem], ["What I did", v.did], ["The result", v.result], ["What I would do next", v.next]].filter(([, x]) => x).map(([h, x]) => `## ${h}\n\n${x}\n`);
+  text = `---\n${head.filter(Boolean).join("\n")}\n---\n\n${parts.join("\n")}`;
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], { type: "text/markdown" })); a.download = "index.md"; a.click(); URL.revokeObjectURL(a.href);
+  $("path").textContent = `content/projects/${slug}`; $("done").hidden = false; $("done").scrollIntoView({ behavior: "smooth", block: "nearest" });
+});
+$("copy").addEventListener("click", async () => { try { await navigator.clipboard.writeText(text); $("copy").textContent = "Copied"; } catch { $("copy").textContent = "Copying was blocked. Use the download."; } });
+</script>
+</body>
+</html>

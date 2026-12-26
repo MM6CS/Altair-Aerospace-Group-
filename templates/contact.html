@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Contact{% endblock %}
+{% block description %}How to reach {{ founder.name or site.name }}.{% endblock %}
+{% block main %}
+<div class="wrap" style="padding-bottom: var(--gap)">
+  <header class="page-head"><h1>Get in touch</h1><p class="lede">For internships, projects, competitions or a question about the work. A short note is fine.</p></header>
+  <ul class="ways">
+    {% if site.email %}<li><span>Email</span><a href="mailto:{{ site.email }}">{{ site.email }}</a></li>{% endif %}
+    {% if site.linkedin %}<li><span>LinkedIn</span><a href="{{ site.linkedin }}">{{ founder.name or 'Profile' }}</a></li>{% endif %}
+    {% if site.github %}<li><span>GitHub</span><a href="{{ site.github }}">{{ site.github | replace('https://', '') }}</a></li>{% endif %}
+    {% if founder.cv %}<li><span>CV</span><a href="{{ root }}founder/{{ founder.cv }}">Download as PDF</a></li>{% endif %}
+  </ul>
+</div>
+{% endblock %}
